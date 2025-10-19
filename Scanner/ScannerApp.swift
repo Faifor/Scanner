@@ -1,21 +1,25 @@
-//
-//  ScannerApp.swift
-//  Scanner
-//
-//  Created by Данила Спиридонов on 19.10.2025.
-//
 
 import SwiftUI
-import CoreData
 
 @main
 struct ScannerApp: App {
-    let persistenceController = PersistenceController.shared
+    let store = CoreDataStore.shared
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
-                .environment(\.managedObjectContext, persistenceController.container.viewContext)
+            TabView {
+                CodesListView()
+                    .tabItem {
+                        Label("История", systemImage: "clock")
+                    }
+                NavigationStack {
+                    ScannerView()
+                }
+                .tabItem {
+                    Label("Сканер", systemImage: "camera.viewfinder")
+                }
+            }
+            .environment(\.managedObjectContext, store.context)
         }
     }
 }
