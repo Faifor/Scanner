@@ -1,4 +1,3 @@
-
 import SwiftUI
 import CoreData
 
@@ -13,18 +12,35 @@ struct CodesListView: View {
 
     var body: some View {
         NavigationStack {
-            List {
-                ForEach(filteredItems, id: \.objectID) { item in
-                    NavigationLink {
-                        CodeDetailView(code: item)
-                    } label: {
-                        CodeRow(item: item)
+            Group {
+                if filteredItems.isEmpty {
+                    VStack(spacing: 20) {
+                        Image(systemName: "cart")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 64, height: 64)
+                            .foregroundColor(.secondary)
+                        Text("Пока товаров нет")
+                            .font(.title3)
+                            .foregroundColor(.secondary)
                     }
-                    .swipeActions {
-                        Button(role: .destructive) {
-                            vm.delete(item)
-                        } label: {
-                            Image(systemName: "trash")
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(Color(.systemGroupedBackground))
+                } else {
+                    List {
+                        ForEach(filteredItems, id: \.objectID) { item in
+                            NavigationLink {
+                                CodeDetailView(code: item)
+                            } label: {
+                                CodeRow(item: item)
+                            }
+                            .swipeActions {
+                                Button(role: .destructive) {
+                                    vm.delete(item)
+                                } label: {
+                                    Image(systemName: "trash")
+                                }
+                            }
                         }
                     }
                 }
