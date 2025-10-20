@@ -24,3 +24,4 @@ final class CoreDataStore {
         if context.hasChanges { try context.save() }
     }
 }
+
